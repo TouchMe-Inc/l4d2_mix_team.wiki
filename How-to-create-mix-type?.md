@@ -41,7 +41,7 @@ public Action OnMixInProgress()
 	return Plugin_Handled; 
 }
 
-public Action Timer_EndMix()
+public Action Timer_NextStep()
 {
 	// Payload
 	if (/*success*/)
