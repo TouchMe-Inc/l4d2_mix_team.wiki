@@ -8,6 +8,9 @@ Plugin example:
 #include <sourcemod>
 #include <mix_team>
 
+/**
+ * Register the mix after loading all plugins, including mix_team.
+ */
 public void OnAllPluginsLoaded()
 {
 	// Add mix type with minimum number of players 4 and timeout 60sec (can be interrupted). 
@@ -15,17 +18,30 @@ public void OnAllPluginsLoaded()
 	AddMixType("supermix", 4, 60);
 }
 
-public void GetVoteDisplayMessage(int iClient, char[] sTitle) {
-	Format(sTitle, DISPLAY_MSG_SIZE, "My vote title!");
+/**
+ * We form the title for the voting window.
+ * iClient needed for ML
+ */
+public void GetVoteDisplayMessage(int iClient, char[] sDisplayMsg) {
+	Format(sDisplayMsg, DISPLAY_MSG_SIZE, "Start voting for the supermix?");
 }
 
+/**
+ * Forming a message in case of voting success.
+ * iClient needed for ML
+ */
 public void GetVoteEndMessage(int iClient, char[] sMsg) {
-	Format(sMsg, VOTEEND_MSG_SIZE, "Vote done!");
+	Format(sMsg, VOTEEND_MSG_SIZE, "Supermix in progress!");
 }
 
+/**
+ * Called immediately after a successful vote
+ */
 public Action OnMixInProgress()
 {
 	// Payload
+	// Here you can set player teams using SetClientTeam(iClient, iTeam).
+	// Don't forget to check if the player is a member of the mix using IsMixMember(iClient)
 	
 	return Plugin_Continue;
 }
@@ -44,9 +60,16 @@ public Action OnMixInProgress()
 public Action Timer_NextStep()
 {
 	// Payload
-	if (/*success*/)
+
+	if (/*Termination condition*/)
 	{
-		CallEndMix(); // Required if returned Plugin_Handled in OnMixInProgress();
+		Call_FinishMix(); // Required if returned Plugin_Handled in OnMixInProgress();
+		return Plugin_Stop;
+	}
+
+	if (/*Break condition*/)
+	{
+		Call_AbortMix(); // Required if returned Plugin_Handled in OnMixInProgress();
 		return Plugin_Stop;
 	}
 
