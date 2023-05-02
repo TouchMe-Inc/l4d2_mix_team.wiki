@@ -1,6 +1,5 @@
 You must write and compile a plugin that implements all methods:
 * `public void GetVoteDisplayMessage(int iClient, char[] sDisplayMsg)` - Forms a message in the vote.
-* `public void GetVoteEndMessage(int iClient, char[] sMsg)` - Generates a message if the vote is successful.
 * `public Action OnMixInProgress()` - Forward that is called if the vote was successful.
 
 Plugin example:
@@ -24,14 +23,6 @@ public void OnAllPluginsLoaded()
  */
 public void GetVoteDisplayMessage(int iClient, char[] sDisplayMsg) {
 	Format(sDisplayMsg, DISPLAY_MSG_SIZE, "Start voting for the supermix?");
-}
-
-/**
- * Forming a message in case of voting success.
- * iClient needed for ML
- */
-public void GetVoteEndMessage(int iClient, char[] sMsg) {
-	Format(sMsg, VOTEEND_MSG_SIZE, "Supermix in progress!");
 }
 
 /**
